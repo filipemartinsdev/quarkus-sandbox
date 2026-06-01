@@ -1,0 +1,32 @@
+services:
+  db:
+    container_name: db
+    image: pgvector/pgvector:pg17-trixie
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres -d postgres" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+#  app:
+#    container_name: app
+#    build:
+#      context: .
+#      dockerfile: src/main/docker/Dockerfile.jvm
+#    depends_on:
+#      db:
+#        condition: service_healthy
+#    restart: unless-stopped
+#    ports:
+#      - "8080:8080"
+
+volumes:
+  db_data:
